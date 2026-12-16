@@ -95,6 +95,11 @@
   .cname{color:var(--muted);font-size:13px}
   .price{font-weight:700;font-size:15.5px}
   .empty{padding:34px 18px;text-align:center;color:var(--muted)}
+  .bootload{padding:64px 18px;text-align:center;color:var(--muted)}
+  .bootload .spin{width:34px;height:34px;margin:0 auto 16px;border-radius:99px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--green);animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bootload .bt{font-size:17px;font-weight:700;color:var(--text)}
+  .bootload .bs{font-size:13.5px;margin-top:4px}
   .livebar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-radius:12px;padding:8px 14px;margin-top:14px;font-size:13.5px}
   .livebar .dot{width:9px;height:9px;border-radius:99px;background:var(--flat);flex:0 0 auto}
   .livebar .dot.on{background:var(--green);box-shadow:0 0 0 0 rgba(47,224,122,.55);animation:pulse 1.8s infinite}
@@ -179,7 +184,7 @@
     .mrow{padding:10px 14px}
     .mover-box-hd{padding:14px 14px 10px}
   }
-  @media (prefers-reduced-motion:reduce){.scard{transition:none}.livebar .dot.on{animation:none}}
+  @media (prefers-reduced-motion:reduce){.scard{transition:none}.livebar .dot.on{animation:none}.bootload .spin{animation:none}}
 </style>
 </head>
 <body>
@@ -189,30 +194,30 @@
   <div class="toprow">
     <div>
       <h1 id="mainTitle">Sector Performance</h1>
-      <p class="sub" id="mainSub">Monday, 23 November 2026 · <b id="higherCount"></b></p>
+      <p class="sub" id="mainSub">লাইভ ডেটা লোড হচ্ছে…</p>
     </div>
-    <div class="breadth" aria-label="Market breadth, 23 November 2026">
+    <div class="breadth" aria-label="Market breadth">
       <div class="nums" id="breadthNums">
-        <span><b class="b-up">117</b>advanced</span>
-        <span><b class="b-fl">75</b>unchanged</span>
-        <span><b class="b-dn">186</b>declined</span>
+        <span><b class="b-up">—</b>advanced</span>
+        <span><b class="b-fl">—</b>unchanged</span>
+        <span><b class="b-dn">—</b>declined</span>
       </div>
-      <div class="bar" id="breadthBar"><i class="u" style="width:31%"></i><i class="f" style="width:19.8%"></i><i class="d" style="width:49.2%"></i></div>
+      <div class="bar" id="breadthBar"><i class="u" style="width:0%"></i><i class="f" style="width:0%"></i><i class="d" style="width:0%"></i></div>
     </div>
   </div>
 
-  <div class="mkt" id="mktGrid" aria-label="Market snapshot, 23 November 2026">
-    <div class="cell glass"><div class="lab">DSEX</div><div class="val">5,557.18</div><div class="chg dn">▼ 8.41 (−0.15%)</div></div>
-    <div class="cell glass"><div class="lab">DS30</div><div class="val">2,098.20</div><div class="chg dn">▼ 2.05 (−0.10%)</div></div>
-    <div class="cell glass"><div class="lab">DSES</div><div class="val">1,076.36</div><div class="chg up">▲ 0.84 (+0.08%)</div></div>
-    <div class="cell glass"><div class="lab">Turnover</div><div class="val">৳920.8 cr</div><div class="chg dn">▼ 24.5% vs prev. day</div></div>
-    <div class="cell glass"><div class="lab">Market Cap</div><div class="val">৳6.75 lakh cr</div><div class="chg dn">▼ ৳640 cr on the day</div></div>
+  <div class="mkt" id="mktGrid" aria-label="Market snapshot">
+    <div class="cell glass"><div class="lab">DSEX</div><div class="val">—</div><div class="chg fl">লোড হচ্ছে…</div></div>
+    <div class="cell glass"><div class="lab">DS30</div><div class="val">—</div><div class="chg fl">লোড হচ্ছে…</div></div>
+    <div class="cell glass"><div class="lab">DSES</div><div class="val">—</div><div class="chg fl">লোড হচ্ছে…</div></div>
+    <div class="cell glass"><div class="lab">Turnover</div><div class="val">—</div><div class="chg fl">লোড হচ্ছে…</div></div>
+    <div class="cell glass"><div class="lab">Market Cap</div><div class="val">—</div><div class="chg fl">লোড হচ্ছে…</div></div>
   </div>
 
   <div class="livebar glass" role="status" aria-live="polite">
     <span class="dot" id="liveDot" aria-hidden="true"></span>
-    <span class="st" id="liveStatus">স্ন্যাপশট</span>
-    <span class="meta" id="liveMeta">DSE ডেটা · 23 Nov 2026</span>
+    <span class="st" id="liveStatus">লোড হচ্ছে…</span>
+    <span class="meta" id="liveMeta">DSE থেকে সর্বশেষ ডেটা আনা হচ্ছে</span>
     <span class="sp"></span>
     <span class="meta" id="liveCount"></span>
     <button class="livebtn" id="liveBtn" type="button">↻ এখন আপডেট</button>
@@ -227,7 +232,7 @@
 
   <main id="main"></main>
 
-  <footer id="footSrc">Source: DSE · 23 Nov 2026</footer>
+  <footer id="footSrc">Source: DSE · লাইভ ডেটা লোড হচ্ছে…</footer>
 </div>
 
 <script>
@@ -281,6 +286,15 @@ var detailSector = null;
 var detailFrom = 'grid';
 var EXTRA = {};   /* symbol -> {ycp,open,high,low,volume,value,trades,category} from live DSE feed */
 var HISTORY = {}; /* symbol -> [ltp,...] collected from live syncs this session */
+/* Boot gate: the baked snapshot data below must never be painted before the
+   first live sync settles — otherwise every refresh flashes the previous
+   session's date and numbers for a second or two before live data lands.
+   Until the live script marks ready, only a neutral loading state shows. */
+var LIVE_READY = false;
+window.__dseMarkLiveReady = function(){ LIVE_READY = true; };
+function renderBootLoading(){
+  main.innerHTML = '<div class="bootload" role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><div class="bt">DSE লাইভ ডেটা লোড হচ্ছে…</div><div class="bs">সর্বশেষ সেশনের তথ্য আনা হচ্ছে</div></div>';
+}
 
 function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
 function cls(v){ return v>0 ? 'up' : (v<0 ? 'dn' : 'fl'); }
@@ -638,6 +652,7 @@ function openStock(sym, sectorId, keepFrom, noScroll){
 
 function doSearch(){
   detailSym = null;
+  if (!LIVE_READY){ renderBootLoading(); return; }
   var v = q.value.trim().toLowerCase();
   if (!v){ renderGrid(); return; }
   setGlobalHeader();
@@ -659,7 +674,7 @@ function doSearch(){
 
 var t;
 q.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(doSearch, 160); });
-renderGrid();
+renderBootLoading(); /* first paint: loading state only — the live script renders the grid once the first sync settles */
 </script>
 <script>
 /* ===== Live DSE sync — every 60s during trading (Sun–Thu, 10:00–14:30 Asia/Dhaka) ===== */
@@ -674,6 +689,7 @@ renderGrid();
   var foot = document.getElementById('footSrc');
   var lastOk = null;        // Date of last successful DSE sync
   var lastMarket = null;    // last good market payload — re-applied after each re-render
+  var booted = false;       // true once the first sync (prices + market) has settled and the first render happened
   var lastOkTxt = '';
   var nextAt = 0;           // ms epoch of next scheduled auto fetch
   var fetching = false;
@@ -862,7 +878,12 @@ renderGrid();
     var priceHit = 0;
     var pOk = fetchJson(PRICES_URL, function(j){ return j && j.cols && j.rows; }).then(function(j){
       priceHit = applyPrices(j);
-      if (priceHit > 0) refreshView();
+      /* Before boot, do NOT render yet: the market payload may still be in
+         flight, and rendering now would paint the snapshot header (old
+         session date and breadth) until it arrives — the exact flash this
+         gate exists to remove. The Promise.all completion below performs
+         the single first render with both payloads applied. */
+      if (priceHit > 0 && booted) refreshView();
       return true;
     }).catch(function(){ return false; });
     var mOk = fetchJson(MARKET_URL, function(j){ return j && j.indices && j.totals; }).then(function(j){
@@ -874,6 +895,15 @@ renderGrid();
       if (priceHit > 0){ lastOk = new Date(); lastOkTxt = clockTxt(dhakaNow()); }
       fetching = false; btn.disabled = false;
       nextAt = Date.now() + 60000;
+      if (!booted){
+        /* First render of the page happens here — after BOTH feeds have
+           settled — so the user never sees the baked previous-session
+           snapshot flash before today's live data. If the sync failed,
+           this renders the snapshot as the labelled fallback instead. */
+        booted = true;
+        if (window.__dseMarkLiveReady) window.__dseMarkLiveReady();
+        refreshView();
+      }
       setStatus();
       return priceHit > 0;
     });
